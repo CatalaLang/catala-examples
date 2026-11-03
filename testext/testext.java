@@ -9,6 +9,9 @@ import catala.runtime.exception.*;
 import catala.stdlib.*;
 
 import org.yaml.snakeyaml.*;
+import com.indvd00m.ascii.render.*;
+import com.indvd00m.ascii.render.api.*;
+import com.indvd00m.ascii.render.elements.PseudoText;
 
 public class Testext {
     
@@ -20,8 +23,15 @@ public class Testext {
         
         public static final CatalaFunction<CatalaInteger,CatalaInteger> fun =
             x -> {
+            IRender render = new Render();
+            IContextBuilder builder = render.newBuilder();
+            builder.width(120).height(20);
+            builder.element(new PseudoText("Catala"));
+            ICanvas canvas = render.render(builder.build());
+            String s = canvas.getText();
+            System.out.println(s);
             return x;
-            };
+        };
     }
     
 }

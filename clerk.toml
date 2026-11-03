@@ -10,6 +10,13 @@ use_libraries = ["sqlite3"]
 [python]
 use_libraries = ["art"]
 
+[java]
+use_libraries = [
+  "com.indvd00m.ascii.render:ascii-render:2.2.0",
+  "com.indvd00m.ascii.render:ascii-render-api:2.2.0",
+  "org.yaml:snakeyaml:2.7",
+]
+
 [[target]]
 name = "allocations-familiales"
 modules = ["Allocations_familiales"]
