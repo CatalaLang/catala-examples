@@ -13,6 +13,7 @@ include_dirs = [
   "asp/fonpeps",
   "asp/bcae7",
   "us_tax_code",
+  "dotation_globale_fonctionnement"
 ]
 
 [[target]]
@@ -21,6 +22,12 @@ modules = ["Allocations_familiales"]
 backends = ["ocaml", "python", "c", "java"]
 tests = ["allocations_familiales/tests/"]
 dependencies = ["smic"]
+
+[[target]]
+name = "dotation-globale-fonctionnement"
+modules = ["Fpic_loi"]
+backends = ["ocaml"]
+tests = ["dotation_globale_fonctionnement/tests/"]
 
 [[target]]
 name = "aides-logement"

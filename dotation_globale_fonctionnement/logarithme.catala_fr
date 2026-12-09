@@ -1,0 +1,7 @@
+> Module Logarithme externe
+
+```catala-metadata
+déclaration base_10_précision_centaine_de_millionième
+  contenu décimal
+  dépend de x contenu décimal
+```
