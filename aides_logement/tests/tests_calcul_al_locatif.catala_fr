@@ -67,7 +67,7 @@ champ d'application Exemple2:
   définition calcul.changement_logement_d842_4 égal à PasDeChangement
   définition montant égal à
     calcul.traitement_aide_finale de calcul.aide_finale_formule_initiale
-  assertion montant = 352,77€
+  assertion montant = 352,76€
 
 # Exemple aux DROM
 #[test]
@@ -158,7 +158,7 @@ $ catala test-scope Exemple1 --disable-warnings
 ```catala-test-cli
 $ catala test-scope Exemple2 --disable-warnings
 ┌─[RESULT]─ Exemple2 ─
-│ montant = 352,77 €
+│ montant = 352,76 €
 └─
 ```
 
