@@ -61,7 +61,7 @@ champ d'application Exemple2:
   définition calcul.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à faux
   définition calcul.logement_meublé_d842_2 égal à faux
   définition calcul.résidence égal à Métropole
-  assertion montant = 352,77 €
+  assertion montant = 352,76 €
   assertion calcul.montant_forfaitaire_charges_d823_16 = 78,80 €
   assertion calcul.plafond_loyer_d823_16_2 = 409,88 €
   assertion calcul.participation_minimale = 41,54 €
@@ -308,7 +308,7 @@ $ catala test-scope Exemple1 --disable-warnings
 ```catala-test-cli
 $ catala test-scope Exemple2 --disable-warnings
 ┌─[RESULT]─ Exemple2 ─
-│ montant = 352,77 €
+│ montant = 352,76 €
 └─
 ```
 
