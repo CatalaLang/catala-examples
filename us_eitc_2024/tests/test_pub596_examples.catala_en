@@ -1,0 +1,544 @@
+> Using Us_eitc_2024 as E
+
+# Tests: the worked examples of IRS Publication 596 (2024)
+
+Each test is one example of the publication. "Amount" examples state the
+credit (or that the person cannot claim it, i.e. $0); "eligibility"
+examples only state that the person can or cannot claim the credit, so
+the test checks `eligible` and whether the credit is positive. Facts an
+example leaves open but the program needs are listed as assumptions.
+
+## ch6-ex2-grey (Pub. 596 p. 22, amount)
+
+Example (paraphrased): Cameron and Jordan Grey, MFJ, 2 children, wages $15,000 + $18,030, interest $525, AGI $33,555 -> line 2 $6,247, line 5 $6,131, EIC $6,131.
+
+Assumed: ages (irrelevant with children).
+
+```catala
+#[test]
+declaration scope Pub596_Ch6Ex2Grey:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Ch6Ex2Grey:
+  definition c.earned_income equals $33,030
+  definition c.adjusted_gross_income equals $33,555
+  definition c.investment_income equals $525
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 40
+  definition c.spouse_age equals 40
+  assertion c.credit = $6,131
+  assertion c.table_amount_earned_income = $6,247
+  assertion c.table_amount_agi = $6,131
+```
+
+## table-header-example (Pub. 596 p. 28, amount)
+
+Example (paraphrased): Single, one qualifying child, amount looked up $2,455 -> $842.
+
+Assumed: AGI = earned income.
+
+```catala
+#[test]
+declaration scope Pub596_TableHeaderExample:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_TableHeaderExample:
+  definition c.earned_income equals $2,455
+  definition c.adjusted_gross_income equals $2,455
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $842
+```
+
+## rule1-agi-limit-single (Pub. 596 p. 4, amount)
+
+Example (paraphrased): AGI $53,000, single, one qualifying child: can't claim (AGI isn't less than $49,084).
+
+Assumed: earned income $30,000 (any value gives $0; also checked 53,000 below).
+
+```catala
+#[test]
+declaration scope Pub596_Rule1AgiLimitSingle:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule1AgiLimitSingle:
+  definition c.earned_income equals $30,000
+  definition c.adjusted_gross_income equals $53,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule1-agi-limit-single-b (Pub. 596 p. 4, amount)
+
+Example (paraphrased): Same, with earned income = AGI = $53,000.
+
+Assumed: EI = AGI.
+
+```catala
+#[test]
+declaration scope Pub596_Rule1AgiLimitSingleB:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule1AgiLimitSingleB:
+  definition c.earned_income equals $53,000
+  definition c.adjusted_gross_income equals $53,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## ch6-ex1-jamie-smith (Pub. 596 p. 21, amount)
+
+Example (paraphrased): Jamie Smith, 63, single, no child, job $17,000, pension $7,400, AGI $24,400: can't take the EIC (AGI isn't less than $18,591).
+
+```catala
+#[test]
+declaration scope Pub596_Ch6Ex1JamieSmith:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Ch6Ex1JamieSmith:
+  definition c.earned_income equals $17,000
+  definition c.adjusted_gross_income equals $24,400
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 63
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule9-ex3-parent (Pub. 596 p. 13, amount)
+
+Example (paraphrased): Tie-breaker Ex. 3: parent (job $22,000, AGI $22,000) loses Sam; can't take EIC without a child (AGI more than $18,591).
+
+Assumed: parent age 50, unmarried.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex3Parent:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex3Parent:
+  definition c.earned_income equals $22,000
+  definition c.adjusted_gross_income equals $22,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 50
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule9-ex6-parent (Pub. 596 p. 13, amount)
+
+Example (paraphrased): Tie-breaker Ex. 6: parent earned $50,000 -> earned income too high to claim the EIC with Sam.
+
+Assumed: parent unmarried, AGI = earned income.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex6Parent:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex6Parent:
+  definition c.earned_income equals $50,000
+  definition c.adjusted_gross_income equals $50,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 50
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule9-ex7-you (Pub. 596 p. 13, amount)
+
+Example (paraphrased): Tie-breaker Ex. 7: you earned $50,000, AGI $50,500, one child (Sam) -> earned income too high.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex7You:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex7You:
+  definition c.earned_income equals $50,000
+  definition c.adjusted_gross_income equals $50,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 25
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule9-ex8-you-mfs (Pub. 596 p. 13, amount)
+
+Example (paraphrased): Ex. 8: married filing separately with Jordan; did not live apart for last 6 months and not legally separated -> can't take the EIC.
+
+Assumed: income $20,000 (not stated).
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex8YouMfs:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex8YouMfs:
+  definition c.earned_income equals $20,000
+  definition c.adjusted_gross_income equals $20,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.MarriedFilingSeparately
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 35
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule9-ex9-you-mfs (Pub. 596 p. 13, amount)
+
+Example (paraphrased): Ex. 9: you (MFS) lose Jordan to spouse -> separated spouse without a qualifying child can't claim.
+
+Assumed: income $20,000, age 35.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex9YouMfs:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex9YouMfs:
+  definition c.earned_income equals $20,000
+  definition c.adjusted_gross_income equals $20,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.MarriedFilingSeparately
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 35
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule9-ex9-spouse-mfs (Pub. 596 p. 13, amount)
+
+Example (paraphrased): Ex. 9: spouse (MFS) has Jordan but spouses didn't live apart last 6 months / no separation agreement -> can't claim.
+
+Assumed: income $20,000.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex9SpouseMfs:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex9SpouseMfs:
+  definition c.earned_income equals $20,000
+  definition c.adjusted_gross_income equals $20,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.MarriedFilingSeparately
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 35
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+## rule1-agi-limit-mfj (Pub. 596 p. 4, eligibility)
+
+Example (paraphrased): Same facts but married filing jointly: might be able to claim because AGI is less than $56,004.
+
+Assumed: EI = AGI = $53,000.
+
+```catala
+#[test]
+declaration scope Pub596_Rule1AgiLimitMfj:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule1AgiLimitMfj:
+  definition c.earned_income equals $53,000
+  definition c.adjusted_gross_income equals $53,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 40
+  definition c.spouse_age equals 40
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule11-ex1 (Pub. 596 p. 16, eligibility)
+
+Example (paraphrased): Age 28 and unmarried: meets the age test.
+
+Assumed: income $5,000.
+
+```catala
+#[test]
+declaration scope Pub596_Rule11Ex1:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule11Ex1:
+  definition c.earned_income equals $5,000
+  definition c.adjusted_gross_income equals $5,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 28
+  definition c.spouse_age equals 0
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule11-ex2 (Pub. 596 p. 16, eligibility)
+
+Example (paraphrased): MFJ, you 23, spouse 27: meet the age test.
+
+Assumed: income $5,000.
+
+```catala
+#[test]
+declaration scope Pub596_Rule11Ex2:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule11Ex2:
+  definition c.earned_income equals $5,000
+  definition c.adjusted_gross_income equals $5,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 23
+  definition c.spouse_age equals 27
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule11-death-ex1 (Pub. 596 p. 16, eligibility)
+
+Example (paraphrased): MFJ, you 67, spouse died in August 2024 under age 65 (would have turned 65 in Nov.): meet the age test.
+
+Assumed: spouse_age = 64 (age at death), income $5,000.
+
+```catala
+#[test]
+declaration scope Pub596_Rule11DeathEx1:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule11DeathEx1:
+  definition c.earned_income equals $5,000
+  definition c.adjusted_gross_income equals $5,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 67
+  definition c.spouse_age equals 64
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule11-death-ex2a (Pub. 596 p. 16, eligibility)
+
+Example (paraphrased): Spouse born 2/14/1999, died 2/13/2024: considered age 25 at death.
+
+Assumed: taxpayer age 24 (so only the spouse can meet the test), income $5,000.
+
+```catala
+#[test]
+declaration scope Pub596_Rule11DeathEx2a:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule11DeathEx2a:
+  definition c.earned_income equals $5,000
+  definition c.adjusted_gross_income equals $5,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 24
+  definition c.spouse_age equals 25
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule11-death-ex2b (Pub. 596 p. 16, eligibility)
+
+Example (paraphrased): Same but died 2/12/2024: not age 25 at death -> spouse does not meet the age test.
+
+Assumed: taxpayer age 24, income $5,000.
+
+```catala
+#[test]
+declaration scope Pub596_Rule11DeathEx2b:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule11DeathEx2b:
+  definition c.earned_income equals $5,000
+  definition c.adjusted_gross_income equals $5,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 24
+  definition c.spouse_age equals 24
+  assertion not c.eligible
+  assertion c.credit = $0
+```
+
+## rule12-ex1 (Pub. 596 p. 17, eligibility)
+
+Example (paraphrased): Age 25, single, earned $7,500, parents can't claim you: you can claim the EIC.
+
+```catala
+#[test]
+declaration scope Pub596_Rule12Ex1:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule12Ex1:
+  definition c.earned_income equals $7,500
+  definition c.adjusted_gross_income equals $7,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 25
+  definition c.spouse_age equals 0
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule9-ex1-you (Pub. 596 p. 12, eligibility)
+
+Example (paraphrased): Tie-breaker Ex. 1: you 25, unmarried, AGI $9,000 from part-time job, claim Sam.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex1You:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex1You:
+  definition c.earned_income equals $9,000
+  definition c.adjusted_gross_income equals $9,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 25
+  definition c.spouse_age equals 0
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule9-ex1-parent (Pub. 596 p. 12, eligibility)
+
+Example (paraphrased): Tie-breaker Ex. 1: if you don't claim Sam, your parent ($22,000 job, AGI $22,000) can claim the EIC with Sam.
+
+Assumed: parent unmarried.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex1Parent:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex1Parent:
+  definition c.earned_income equals $22,000
+  definition c.adjusted_gross_income equals $22,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 50
+  definition c.spouse_age equals 0
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule9-ex2-you (Pub. 596 p. 12, eligibility)
+
+Example (paraphrased): Tie-breaker Ex. 2: your AGI is $25,000; only you can claim Sam.
+
+Assumed: EI = AGI.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex2You:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex2You:
+  definition c.earned_income equals $25,000
+  definition c.adjusted_gross_income equals $25,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 25
+  definition c.spouse_age equals 0
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule9-ex10-you (Pub. 596 p. 13, eligibility)
+
+Example (paraphrased): Ex. 10: unmarried parents; you (EI=AGI $12,000) may claim Logan.
+
+Assumed: age.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex10You:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex10You:
+  definition c.earned_income equals $12,000
+  definition c.adjusted_gross_income equals $12,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.eligible
+  assertion c.credit > $0
+```
+
+## rule9-ex11-other-parent (Pub. 596 p. 13, eligibility)
+
+Example (paraphrased): Ex. 11: both claim Logan; other parent (AGI $14,000) gets Logan.
+
+Assumed: age.
+
+```catala
+#[test]
+declaration scope Pub596_Rule9Ex11OtherParent:
+  c scope E.EarnedIncomeCredit
+
+scope Pub596_Rule9Ex11OtherParent:
+  definition c.earned_income equals $14,000
+  definition c.adjusted_gross_income equals $14,000
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.eligible
+  assertion c.credit > $0
+```
