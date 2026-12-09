@@ -13,6 +13,7 @@ include_dirs = [
   "asp/fonpeps",
   "asp/bcae7",
   "us_tax_code",
+  "us_eitc_2024",
 ]
 
 [[target]]
@@ -59,6 +60,12 @@ name = "us-tax-code"
 modules = ["Us_tax_code"]
 backends = ["ocaml"]
 tests = ["us_tax_code/tests/"]
+
+[[target]]
+name = "us-eitc-2024"
+modules = ["Us_eitc_2024"]
+backends = ["ocaml"]
+tests = ["us_eitc_2024/tests/"]
 
 [[target]]
 name = "smic"

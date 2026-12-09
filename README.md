@@ -18,6 +18,10 @@ of the Catala programming language development.
   most ambitious for Catala so far.
 - `us_tax_code/`: contains the Catala formalization of several sections of the
   US Tax Code.
+- `us_eitc_2024/`: the US federal earned income tax credit for tax year 2024
+  (26 U.S.C. § 32 with the amounts of Rev. Proc. 2023-34), including the EIC
+  Table lookup of IRS Publication 596, tested on the publication's worked
+  examples and a sample of table cells.
 
 ## Building and running examples
 

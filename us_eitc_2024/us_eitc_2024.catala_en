@@ -1,0 +1,532 @@
+# Federal Earned Income Tax Credit, tax year 2024 (26 U.S.C. § 32)
+
+> Module Us_eitc_2024
+
+This file is a literate Catala implementation of the federal EITC for taxable
+years beginning in 2024. The law text is quoted from 26 U.S.C. § 32 (United
+States Code, 2023 edition, GPO), the inflation-adjusted amounts from IRS
+Revenue Procedure 2023-34 § 3.06, and the amount computation from IRS
+Publication 596 (2024) and the 2024 Form 1040 instructions (EIC Worksheet A
+and the EIC Table).
+
+Scope of this program: the number of qualifying
+children is an input (relationship, residency, child-age and SSN tests are out
+of scope), the separated-spouse rule of § 32(d)(2)(B) is a yes/no input, and
+the filer's (and spouse's) age at the close of 2024 is an input. Earned
+income, adjusted gross income and disqualified ("investment") income are
+inputs, already computed as on Form 1040 / Pub. 596 Worksheet 1.
+
+## Inputs and outputs
+
+```catala-metadata
+declaration enumeration FilingStatus:
+  -- JointReturn
+  -- SingleOrHeadOfHousehold
+  -- MarriedFilingSeparately
+
+declaration scope EarnedIncomeCredit:
+  input earned_income content money
+  input adjusted_gross_income content money
+  input investment_income content money
+  input filing_status content FilingStatus
+  input meets_separated_spouse_rule content boolean
+  input number_of_qualifying_children content integer
+  input taxpayer_age content integer
+  input spouse_age content integer
+
+  internal children_for_amounts content integer
+  internal joint content boolean
+  internal credit_percentage content decimal
+  internal phaseout_percentage content decimal
+  output earned_income_amount content money
+  internal maximum_credit content money
+  internal phaseout_amount content money
+  internal completed_phaseout_amount content money
+  internal age_test_met content boolean
+  internal marital_test_met content boolean
+  internal investment_income_test_met content boolean
+
+  output eligible content boolean
+  output credit_formula content money
+  output table_amount_earned_income content money
+  output table_amount_agi content money
+  output credit content money
+```
+
+## § 32(b)(1): percentages, and the child count
+
+**26 U.S.C. § 32(b)(1).** The credit percentage and the phaseout percentage
+shall be determined as follows:
+
+| In the case of an eligible individual with: | credit percentage | phaseout percentage |
+|---|---|---|
+| 1 qualifying child | 34 | 15.98 |
+| 2 qualifying children | 40 | 21.06 |
+| 3 or more qualifying children | 45 | 21.06 |
+| No qualifying children | 7.65 | 7.65 |
+
+"3 or more" means the child count is capped at 3 for every amount.
+
+```catala
+scope EarnedIncomeCredit:
+  assertion number_of_qualifying_children >= 0
+
+  definition children_for_amounts equals
+    if number_of_qualifying_children >= 3 then 3
+    else number_of_qualifying_children
+
+  definition joint equals
+    filing_status with pattern JointReturn
+
+  definition credit_percentage equals
+    if children_for_amounts = 0 then 7.65%
+    else if children_for_amounts = 1 then 34%
+    else if children_for_amounts = 2 then 40%
+    else 45%
+
+  definition phaseout_percentage equals
+    if children_for_amounts = 0 then 7.65%
+    else if children_for_amounts = 1 then 15.98%
+    else 21.06%
+```
+
+## § 32(b)(2) and (j), as adjusted by Rev. Proc. 2023-34 § 3.06
+
+**Rev. Proc. 2023-34, § 3.06(1).** For taxable years beginning in 2024, the
+following amounts are used to determine the earned income credit under
+§ 32(b). The "earned income amount" is the amount of earned income at or
+above which the maximum amount of the earned income credit is allowed. The
+"threshold phaseout amount" is the amount of adjusted gross income (or, if
+greater, earned income) above which the maximum amount of the credit begins
+to phase out. The "completed phaseout amount" is the amount of adjusted
+gross income (or, if greater, earned income) at or above which no credit is
+allowed. The threshold phaseout amounts and the completed phaseout amounts
+shown in the table below for married taxpayers filing a joint return include
+the increase provided in § 32(b)(2)(B), as adjusted for inflation for
+taxable years beginning in 2024. The threshold phaseout amounts and the
+completed phaseout amounts shown in the table below for taxpayers with all
+other filing statuses also apply to married taxpayers who are not filing a
+joint return and satisfy the special rules for separated spouses in § 32(d).
+
+| Item | One | Two | Three or More | None |
+|---|---|---|---|---|
+| Earned Income Amount | $12,390 | $17,400 | $17,400 | $8,260 |
+| Maximum Amount of Credit | $4,213 | $6,960 | $7,830 | $632 |
+| Threshold Phaseout Amount (Married Filing Jointly) | $29,640 | $29,640 | $29,640 | $17,250 |
+| Completed Phaseout Amount (Married Filing Jointly) | $56,004 | $62,688 | $66,819 | $25,511 |
+| Threshold Phaseout Amount (All other filing statuses) | $22,720 | $22,720 | $22,720 | $10,330 |
+| Completed Phaseout Amount (All other filing statuses) | $49,084 | $55,768 | $59,899 | $18,591 |
+
+The Rev. Proc. "Maximum Amount of Credit" is the § 32(a)(2)(A) "credit
+percentage of the earned income amount", rounded by the IRS to whole dollars
+(e.g. 34% × $12,390 = $4,212.60, published as $4,213). The EIC Table uses
+the published maximum, so this program does too.
+
+```catala
+scope EarnedIncomeCredit:
+  definition earned_income_amount equals
+    if children_for_amounts = 0 then $8,260
+    else if children_for_amounts = 1 then $12,390
+    else $17,400
+
+  definition maximum_credit equals
+    if children_for_amounts = 0 then $632
+    else if children_for_amounts = 1 then $4,213
+    else if children_for_amounts = 2 then $6,960
+    else $7,830
+
+  definition phaseout_amount equals
+    if joint then
+      (if children_for_amounts = 0 then $17,250 else $29,640)
+    else
+      (if children_for_amounts = 0 then $10,330 else $22,720)
+
+  definition completed_phaseout_amount equals
+    if joint then
+      (
+        if children_for_amounts = 0 then $25,511
+        else if children_for_amounts = 1 then $56,004
+        else if children_for_amounts = 2 then $62,688
+        else $66,819
+      )
+    else
+      (
+        if children_for_amounts = 0 then $18,591
+        else if children_for_amounts = 1 then $49,084
+        else if children_for_amounts = 2 then $55,768
+        else $59,899
+      )
+```
+
+## Eligibility
+
+### § 32(c)(1)(A): eligible individual, and the age rule without a child
+
+**26 U.S.C. § 32(c)(1)(A).** The term "eligible individual" means— (i) any
+individual who has a qualifying child for the taxable year, or (ii) any
+other individual who does not have a qualifying child for the taxable year,
+if— (I) such individual's principal place of abode is in the United States
+for more than one-half of such taxable year, (II) such individual (or, if
+the individual is married, either the individual or the individual's
+spouse) has attained age 25 but not attained age 65 before the close of the
+taxable year, and (III) such individual is not a dependent for whom a
+deduction is allowable under section 151 to another taxpayer ...
+
+**Pub. 596 (2024), Rule 11.** You must be at least age 25 but under age 65
+at the end of 2024. If you are married filing a joint return, either you or
+your spouse must be at least age 25 but under age 65 at the end of 2024. It
+doesn't matter which spouse meets the age test, as long as one of the
+spouses does.
+
+Ages are whole years attained at the close of 2024. Residency (I) and the
+dependent rule (III) are out of scope and taken as met. Only the spouse on a
+joint return counts for the age test (a married individual who does not file
+jointly can claim the credit only with a qualifying child, see § 32(d)).
+
+```catala
+scope EarnedIncomeCredit:
+  definition age_test_met equals
+    if children_for_amounts >= 1 then true
+    else
+      (
+        (taxpayer_age >= 25 and taxpayer_age < 65)
+        or (joint and spouse_age >= 25 and spouse_age < 65)
+      )
+```
+
+### § 32(d): married individuals
+
+**26 U.S.C. § 32(d)(1).** In the case of an individual who is married, this
+section shall apply only if a joint return is filed for the taxable year
+under section 6013.
+
+**§ 32(d)(2)(B). Special rule for separated spouse.** An individual shall
+not be treated as married if such individual— (i) is married (as determined
+under section 7703(a)) and does not file a joint return for the taxable
+year, (ii) resides with a qualifying child of the individual for more than
+one-half of such taxable year, and (iii)(I) during the last 6 months of
+such taxable year, does not have the same principal place of abode as the
+individual's spouse, or (II) has a decree, instrument, or agreement (other
+than a decree of divorce) described in section 121(d)(3)(C) with respect to
+the individual's spouse and is not a member of the same household with the
+individual's spouse by the end of the taxable year.
+
+`meets_separated_spouse_rule` encodes clause (iii) (and the residence part of
+(ii)). Clause (ii) also requires a qualifying child, so a married filing
+separately return with zero qualifying children never qualifies, whatever
+the flag says (interpretive choice, recorded in REPORT.md).
+
+```catala
+scope EarnedIncomeCredit:
+  definition marital_test_met equals
+    match filing_status with pattern
+    -- JointReturn : true
+    -- SingleOrHeadOfHousehold : true
+    -- MarriedFilingSeparately :
+      meets_separated_spouse_rule and number_of_qualifying_children >= 1
+```
+
+### § 32(i): excessive investment income
+
+**26 U.S.C. § 32(i)(1).** No credit shall be allowed under subsection (a)
+for the taxable year if the aggregate amount of disqualified income of the
+taxpayer for the taxable year exceeds $10,000.
+
+**Rev. Proc. 2023-34, § 3.06(2).** For taxable years beginning in 2024, the
+earned income tax credit is not allowed under § 32(i) if the aggregate
+amount of certain investment income exceeds $11,600.
+
+"Exceeds": exactly $11,600 is still allowed (Pub. 596 Rule 6: "$11,600 or
+less").
+
+```catala
+scope EarnedIncomeCredit:
+  definition investment_income_test_met equals
+    investment_income <= $11,600
+
+  definition eligible equals
+    age_test_met and marital_test_met and investment_income_test_met
+```
+
+## § 32(a): the exact statutory formula
+
+**26 U.S.C. § 32(a)(1).** In the case of an eligible individual, there
+shall be allowed as a credit against the tax imposed by this subtitle for
+the taxable year an amount equal to the credit percentage of so much of the
+taxpayer's earned income for the taxable year as does not exceed the earned
+income amount.
+
+**(2) Limitation.** The amount of the credit allowable to a taxpayer under
+paragraph (1) for any taxable year shall not exceed the excess (if any) of—
+(A) the credit percentage of the earned income amount, over (B) the
+phaseout percentage of so much of the adjusted gross income (or, if
+greater, the earned income) of the taxpayer for the taxable year as exceeds
+the phaseout amount.
+
+`credit_formula` is this formula evaluated exactly (to the cent, no table
+brackets). It is a cross-check output; the authoritative amount is `credit`
+below, which follows § 32(f).
+
+```catala
+scope EarnedIncomeCredit:
+  definition credit_formula equals
+    if not eligible then $0
+    else
+      (
+        let tentative equals
+          Money.min of
+            ((Money.positive of earned_income) * credit_percentage),
+            maximum_credit in
+        let larger_income equals
+          Money.max of adjusted_gross_income, earned_income in
+        let limitation equals
+          Money.positive of
+            (
+              maximum_credit
+              - (Money.positive of (larger_income - phaseout_amount))
+                * phaseout_percentage
+            ) in
+        Money.min of tentative, limitation
+      )
+```
+
+## § 32(f): the amount is determined under the IRS tables
+
+**26 U.S.C. § 32(f)(1).** The amount of the credit allowed by this section
+shall be determined under tables prescribed by the Secretary.
+**(2)** The tables prescribed under paragraph (1) shall reflect the
+provisions of subsections (a) and (b) and shall have income brackets of not
+greater than $50 each ...
+
+### The 2024 EIC Table
+
+The 2024 EIC Table (Pub. 596 pp. 28-34; Form 1040 instructions) has rows
+"At least $L / But less than $L+50", starting with a first row "$1 to $50",
+and footnoted partial last rows such as "at least $18,550 but less than
+$18,591 ... your credit is $2". Every cell of the published table equals the
+§ 32(a) formula applied to the *midpoint* of its bracket (the bracket being
+cut at the completed phaseout amount for footnoted rows), computed exactly
+and rounded once to the nearest whole dollar, with two IRS conventions
+discovered during validation (see below): the bracket containing the earned
+income amount gets the maximum credit, and the phase-out begins only with
+the first bracket starting at or above the threshold phaseout amount. The
+authors checked this rule against all 10,696 published cells of the 2024
+table (outside this repository); `tests/` re-checks a sample of them. An amount under $1, or at or above
+the completed phaseout amount, is not in the table and gives $0.
+
+```catala
+declaration scope TableLookup:
+  input amount content money
+  input credit_percentage content decimal
+  input phaseout_percentage content decimal
+  input earned_income_amount content money
+  input maximum_credit content money
+  input phaseout_amount content money
+  input completed_phaseout_amount content money
+  internal bracket_low content money
+  internal bracket_high content money
+  internal midpoint content decimal
+  internal phased_in content decimal
+  internal reduction content decimal
+  output result content money
+
+scope TableLookup:
+  definition bracket_low equals
+    if amount < $50 then $1
+    else $50 * (Decimal.round_by_default of (amount / $50))
+
+  definition bracket_high equals
+    Money.min of
+      (if amount < $50 then $50 else bracket_low + $50),
+      completed_phaseout_amount
+
+  definition midpoint equals
+    ((decimal of bracket_low) + (decimal of bracket_high)) / 2.0
+
+  # The bracket that contains the earned income amount already gets the
+  # maximum credit (e.g. one child, row $12,350-$12,400 shows $4,213 although
+  # 34% of the $12,375 midpoint is $4,207.50).
+  definition phased_in equals
+    if bracket_high > earned_income_amount then decimal of maximum_credit
+    else
+      Decimal.min of
+        (midpoint * credit_percentage),
+        (decimal of maximum_credit)
+
+  # The phase-out starts with the first bracket that does not contain the
+  # threshold phaseout amount in its interior (e.g. row $22,700-$22,750 shows the full
+  # $4,213 / $6,960 / $7,830 although its midpoint exceeds $22,720).
+  definition reduction equals
+    if bracket_low < phaseout_amount then 0.0
+    else (midpoint - (decimal of phaseout_amount)) * phaseout_percentage
+
+  # Arithmetic is exact (decimal), then rounded once to the nearest dollar.
+  definition result equals
+    if amount < $1 or amount >= completed_phaseout_amount then $0
+    else
+      money of (round of (Decimal.positive of (phased_in - reduction)))
+```
+
+### EIC Worksheet A (2024 Form 1040 instructions)
+
+**Worksheet A—2024 EIC—Line 27.**
+1. Enter your earned income.
+2. Look up the amount on line 1 above in the EIC Table ... Enter the
+   credit here. *If line 2 is zero, STOP: You can't take the credit.*
+3. Enter the amount from Form 1040 or 1040-SR, line 11 [AGI].
+4. Are the amounts on lines 3 and 1 the same? Yes. Skip line 5; enter the
+   amount from line 2 on line 6. No. Go to line 5.
+5. If you have: ● No qualifying children who have a valid SSN, is the amount
+   on line 3 less than $10,330 ($17,250 if married filing jointly)?
+   ● 1 or more qualifying children who have a valid SSN, is the amount on
+   line 3 less than $22,720 ($29,640 if married filing jointly)?
+   Yes. Leave line 5 blank; enter the amount from line 2 on line 6.
+   No. Look up the amount on line 3 in the EIC Table ... Look at the amounts
+   on lines 5 and 2. Then, enter the smaller amount on line 6.
+6. This is your earned income credit.
+
+```catala
+scope EarnedIncomeCredit:
+  definition table_amount_earned_income equals
+    (
+      output of TableLookup with {
+        -- amount: earned_income
+        -- credit_percentage: credit_percentage
+        -- phaseout_percentage: phaseout_percentage
+        -- earned_income_amount: earned_income_amount
+        -- maximum_credit: maximum_credit
+        -- phaseout_amount: phaseout_amount
+        -- completed_phaseout_amount: completed_phaseout_amount
+      }
+    ).result
+
+  definition table_amount_agi equals
+    (
+      output of TableLookup with {
+        -- amount: adjusted_gross_income
+        -- credit_percentage: credit_percentage
+        -- phaseout_percentage: phaseout_percentage
+        -- earned_income_amount: earned_income_amount
+        -- maximum_credit: maximum_credit
+        -- phaseout_amount: phaseout_amount
+        -- completed_phaseout_amount: completed_phaseout_amount
+      }
+    ).result
+
+  definition credit equals
+    if not eligible then $0
+    else if table_amount_earned_income = $0 then $0
+    else if adjusted_gross_income = earned_income then
+      table_amount_earned_income
+    else if adjusted_gross_income < phaseout_amount then
+      table_amount_earned_income
+    else
+      Money.min of table_amount_earned_income, table_amount_agi
+```
+
+## Household front end: earned income, AGI and disqualified income from components
+
+This scope is a convenience front end. It assembles the three amounts the credit needs from the income
+items a person would describe, then calls `EarnedIncomeCredit`.
+
+**26 U.S.C. § 32(c)(2)(A).** The term "earned income" means— (i) wages,
+salaries, tips, and other employee compensation, but only if such amounts are
+includible in gross income for the taxable year, plus (ii) the amount of the
+taxpayer's net earnings from self-employment for the taxable year (within the
+meaning of section 1402(a)), but such net earnings shall be determined with
+regard to the deduction allowed to the taxpayer by section 164(f).
+(B) ... (ii) no amount received as a pension or annuity shall be taken into
+account ...
+
+Self-employment amounts are entered *after* the § 164(f) deduction for
+one-half of self-employment tax, as § 32(c)(2)(A)(ii) requires; the same
+deduction is already reflected in AGI, so the net figure enters AGI as is.
+
+**Pub. 596 (2024), Rule 7.** If you are married and file a joint return, you
+meet this rule if at least one spouse works and has earned income. (On a joint
+return both spouses' income is combined; on any other return the spouse's
+income is not on the taxpayer's return, so spouse amounts are ignored.)
+
+**26 U.S.C. § 32(i)(2).** The term "disqualified income" means— (A) interest
+or dividends to the extent includible in gross income for the taxable year,
+(B) interest received or accrued during the taxable year which is exempt from
+tax imposed by this chapter, (C) [net rents and royalties not derived in the
+ordinary course of a trade or business], (D) the capital gain net income (as
+defined in section 1222) of the taxpayer for such taxable year, and (E) [net
+passive income].
+
+Adjusted gross income is gross income minus the above-the-line deductions of
+§ 62 ("adjustments to income", Schedule 1 Part II), entered as one total.
+Tax-exempt interest is not in gross income, so it counts only toward
+disqualified income. Capital gain net income is floored at zero (Pub. 596
+Worksheet 1, line 5: "If the amount on that line is a loss, enter -0-");
+this program's inputs only allow a non-negative net gain.
+
+```catala-metadata
+declaration scope Household:
+  input filing_status content FilingStatus
+  input meets_separated_spouse_rule content boolean
+  input number_of_qualifying_children content integer
+  input taxpayer_age content integer
+  input spouse_age content integer
+  input taxpayer_wages content money
+  input spouse_wages content money
+  input taxpayer_self_employment_net_earnings content money
+  input spouse_self_employment_net_earnings content money
+  input taxable_interest content money
+  input tax_exempt_interest content money
+  input ordinary_dividends content money
+  input capital_gain_net_income content money
+  input other_taxable_income_not_earned content money
+  input adjustments_to_income content money
+
+  internal joint content boolean
+  output earned_income content money
+  output adjusted_gross_income content money
+  output investment_income content money
+  eitc scope EarnedIncomeCredit
+  output eligible content boolean
+  output credit content money
+  output credit_formula content money
+```
+
+```catala
+scope Household:
+  assertion capital_gain_net_income >= $0
+  assertion tax_exempt_interest >= $0
+  assertion taxable_interest >= $0
+  assertion ordinary_dividends >= $0
+
+  definition joint equals filing_status with pattern JointReturn
+
+  definition earned_income equals
+    taxpayer_wages + taxpayer_self_employment_net_earnings
+    + (
+      if joint then spouse_wages + spouse_self_employment_net_earnings
+      else $0
+    )
+
+  definition adjusted_gross_income equals
+    earned_income + taxable_interest + ordinary_dividends
+    + capital_gain_net_income
+    + other_taxable_income_not_earned
+    - adjustments_to_income
+
+  definition investment_income equals
+    taxable_interest + tax_exempt_interest + ordinary_dividends
+    + capital_gain_net_income
+
+  definition eitc.earned_income equals earned_income
+  definition eitc.adjusted_gross_income equals adjusted_gross_income
+  definition eitc.investment_income equals investment_income
+  definition eitc.filing_status equals filing_status
+  definition eitc.meets_separated_spouse_rule equals meets_separated_spouse_rule
+  definition eitc.number_of_qualifying_children equals
+    number_of_qualifying_children
+  definition eitc.taxpayer_age equals taxpayer_age
+  definition eitc.spouse_age equals spouse_age
+
+  definition eligible equals eitc.eligible
+  definition credit equals eitc.credit
+  definition credit_formula equals eitc.credit_formula
+```

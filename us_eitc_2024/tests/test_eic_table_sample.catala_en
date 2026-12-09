@@ -1,0 +1,1252 @@
+> Using Us_eitc_2024 as E
+
+# Tests: a sample of cells of the 2024 EIC Table
+
+Rows of the EIC Table printed in Pub. 596 (2024) and the 2024 Form 1040
+instructions. Rows are the first row, two rows where IRS rounding
+conventions matter ($12,350-$12,400 and $22,700-$22,750), and 6 rows
+drawn with a fixed seed (2024). For each cell the test uses an earned
+income and AGI equal to the bottom of the row (filer age 30, spouse age 30,
+no investment income), so the credit is the printed cell.
+
+## Row "at least $1 but less than $50"
+
+```catala
+#[test]
+declaration scope Table_1_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_s0:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $2
+```
+
+```catala
+#[test]
+declaration scope Table_1_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_s1:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $9
+```
+
+```catala
+#[test]
+declaration scope Table_1_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_s2:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $10
+```
+
+```catala
+#[test]
+declaration scope Table_1_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_s3:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $11
+```
+
+```catala
+#[test]
+declaration scope Table_1_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_j0:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $2
+```
+
+```catala
+#[test]
+declaration scope Table_1_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_j1:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $9
+```
+
+```catala
+#[test]
+declaration scope Table_1_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_j2:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $10
+```
+
+```catala
+#[test]
+declaration scope Table_1_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_1_j3:
+  definition c.earned_income equals $1
+  definition c.adjusted_gross_income equals $1
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $11
+```
+
+## Row "at least $12,350 but less than $12,400"
+
+```catala
+#[test]
+declaration scope Table_12350_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_s0:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $476
+```
+
+```catala
+#[test]
+declaration scope Table_12350_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_s1:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_12350_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_s2:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $4,950
+```
+
+```catala
+#[test]
+declaration scope Table_12350_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_s3:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $5,569
+```
+
+```catala
+#[test]
+declaration scope Table_12350_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_j0:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $632
+```
+
+```catala
+#[test]
+declaration scope Table_12350_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_j1:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_12350_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_j2:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $4,950
+```
+
+```catala
+#[test]
+declaration scope Table_12350_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_12350_j3:
+  definition c.earned_income equals $12,350
+  definition c.adjusted_gross_income equals $12,350
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $5,569
+```
+
+## Row "at least $18,600 but less than $18,650"
+
+```catala
+#[test]
+declaration scope Table_18600_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_s0:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_18600_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_s1:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_18600_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_s2:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $6,960
+```
+
+```catala
+#[test]
+declaration scope Table_18600_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_s3:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $7,830
+```
+
+```catala
+#[test]
+declaration scope Table_18600_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_j0:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $527
+```
+
+```catala
+#[test]
+declaration scope Table_18600_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_j1:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_18600_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_j2:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $6,960
+```
+
+```catala
+#[test]
+declaration scope Table_18600_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_18600_j3:
+  definition c.earned_income equals $18,600
+  definition c.adjusted_gross_income equals $18,600
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $7,830
+```
+
+## Row "at least $20,500 but less than $20,550"
+
+```catala
+#[test]
+declaration scope Table_20500_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_s0:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_20500_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_s1:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_20500_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_s2:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $6,960
+```
+
+```catala
+#[test]
+declaration scope Table_20500_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_s3:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $7,830
+```
+
+```catala
+#[test]
+declaration scope Table_20500_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_j0:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $381
+```
+
+```catala
+#[test]
+declaration scope Table_20500_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_j1:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_20500_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_j2:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $6,960
+```
+
+```catala
+#[test]
+declaration scope Table_20500_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_20500_j3:
+  definition c.earned_income equals $20,500
+  definition c.adjusted_gross_income equals $20,500
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $7,830
+```
+
+## Row "at least $22,700 but less than $22,750"
+
+```catala
+#[test]
+declaration scope Table_22700_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_s0:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_22700_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_s1:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_22700_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_s2:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $6,960
+```
+
+```catala
+#[test]
+declaration scope Table_22700_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_s3:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $7,830
+```
+
+```catala
+#[test]
+declaration scope Table_22700_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_j0:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $213
+```
+
+```catala
+#[test]
+declaration scope Table_22700_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_j1:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $4,213
+```
+
+```catala
+#[test]
+declaration scope Table_22700_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_j2:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $6,960
+```
+
+```catala
+#[test]
+declaration scope Table_22700_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_22700_j3:
+  definition c.earned_income equals $22,700
+  definition c.adjusted_gross_income equals $22,700
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $7,830
+```
+
+## Row "at least $31,100 but less than $31,150"
+
+```catala
+#[test]
+declaration scope Table_31100_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_s0:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_31100_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_s1:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $2,870
+```
+
+```catala
+#[test]
+declaration scope Table_31100_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_s2:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $5,190
+```
+
+```catala
+#[test]
+declaration scope Table_31100_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_s3:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $6,060
+```
+
+```catala
+#[test]
+declaration scope Table_31100_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_j0:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_31100_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_j1:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $3,976
+```
+
+```catala
+#[test]
+declaration scope Table_31100_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_j2:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $6,647
+```
+
+```catala
+#[test]
+declaration scope Table_31100_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_31100_j3:
+  definition c.earned_income equals $31,100
+  definition c.adjusted_gross_income equals $31,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $7,517
+```
+
+## Row "at least $41,950 but less than $42,000"
+
+```catala
+#[test]
+declaration scope Table_41950_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_s0:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_41950_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_s1:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $1,136
+```
+
+```catala
+#[test]
+declaration scope Table_41950_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_s2:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $2,905
+```
+
+```catala
+#[test]
+declaration scope Table_41950_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_s3:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $3,775
+```
+
+```catala
+#[test]
+declaration scope Table_41950_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_j0:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_41950_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_j1:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $2,242
+```
+
+```catala
+#[test]
+declaration scope Table_41950_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_j2:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $4,362
+```
+
+```catala
+#[test]
+declaration scope Table_41950_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_41950_j3:
+  definition c.earned_income equals $41,950
+  definition c.adjusted_gross_income equals $41,950
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $5,232
+```
+
+## Row "at least $48,100 but less than $48,150"
+
+```catala
+#[test]
+declaration scope Table_48100_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_s0:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_48100_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_s1:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $153
+```
+
+```catala
+#[test]
+declaration scope Table_48100_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_s2:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $1,610
+```
+
+```catala
+#[test]
+declaration scope Table_48100_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_s3:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $2,480
+```
+
+```catala
+#[test]
+declaration scope Table_48100_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_j0:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_48100_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_j1:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $1,259
+```
+
+```catala
+#[test]
+declaration scope Table_48100_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_j2:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $3,067
+```
+
+```catala
+#[test]
+declaration scope Table_48100_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_48100_j3:
+  definition c.earned_income equals $48,100
+  definition c.adjusted_gross_income equals $48,100
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $3,937
+```
+
+## Row "at least $59,200 but less than $59,250"
+
+```catala
+#[test]
+declaration scope Table_59200_s0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_s0:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_59200_s1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_s1:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_59200_s2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_s2:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_59200_s3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_s3:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.SingleOrHeadOfHousehold
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 0
+  assertion c.credit = $142
+```
+
+```catala
+#[test]
+declaration scope Table_59200_j0:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_j0:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 0
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_59200_j1:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_j1:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 1
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $0
+```
+
+```catala
+#[test]
+declaration scope Table_59200_j2:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_j2:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 2
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $729
+```
+
+```catala
+#[test]
+declaration scope Table_59200_j3:
+  c scope E.EarnedIncomeCredit
+
+scope Table_59200_j3:
+  definition c.earned_income equals $59,200
+  definition c.adjusted_gross_income equals $59,200
+  definition c.investment_income equals $0
+  definition c.filing_status equals E.FilingStatus.JointReturn
+  definition c.meets_separated_spouse_rule equals false
+  definition c.number_of_qualifying_children equals 3
+  definition c.taxpayer_age equals 30
+  definition c.spouse_age equals 30
+  assertion c.credit = $1,599
+```
