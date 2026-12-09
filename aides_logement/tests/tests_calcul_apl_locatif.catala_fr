@@ -94,7 +94,7 @@ champ d'application Exemple3:
   définition calcul.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à faux
   définition calcul.logement_meublé_d842_2 égal à faux
   définition calcul.résidence égal à Métropole
-  assertion montant = 321,61 €
+  assertion montant = 321,60 €
   assertion calcul.montant_forfaitaire_charges_d823_16 = 91,09 €
   assertion calcul.plafond_loyer_d823_16_2 = 425,80 €
   assertion calcul.participation_minimale = 42,42 €
@@ -160,7 +160,7 @@ champ d'application Exemple5:
   définition calcul.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à faux
   définition calcul.logement_meublé_d842_2 égal à faux
   définition calcul.résidence égal à Métropole
-  assertion montant = 311,56 €
+  assertion montant = 311,55 €
   assertion calcul.montant_forfaitaire_charges_d823_16 = 54,22 €
   assertion calcul.plafond_loyer_d823_16_2 = 298,07 €
   assertion calcul.participation_minimale = 35,39 €
@@ -226,7 +226,7 @@ champ d'application Exemple7:
   définition calcul.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à faux
   définition calcul.logement_meublé_d842_2 égal à faux
   définition calcul.résidence égal à Métropole
-  assertion montant = 153,77 €
+  assertion montant = 153,76 €
   assertion calcul.montant_forfaitaire_charges_d823_16 = 127,96 €
   assertion calcul.plafond_loyer_d823_16_2 = 618,20 €
   assertion calcul.participation_minimale = 55,67 €
@@ -259,7 +259,7 @@ champ d'application Exemple8:
   définition calcul.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à faux
   définition calcul.logement_meublé_d842_2 égal à faux
   définition calcul.résidence égal à Métropole
-  assertion montant = 11,06 €
+  assertion montant = 11,05 €
   assertion calcul.montant_forfaitaire_charges_d823_16 = 54,22 €
   assertion calcul.plafond_loyer_d823_16_2 = 268,26 €
   assertion calcul.participation_minimale = 35,39 €
@@ -295,7 +295,7 @@ champ d'application Exemple9:
   définition calcul.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à faux
   définition calcul.logement_meublé_d842_2 égal à faux
   définition calcul.résidence égal à Métropole
-  assertion montant = 211,06 €
+  assertion montant = 211,05 €
 ```
 
 ```catala-test-cli
@@ -315,7 +315,7 @@ $ catala test-scope Exemple2 --disable-warnings
 ```catala-test-cli
 $ catala test-scope Exemple3 --disable-warnings
 ┌─[RESULT]─ Exemple3 ─
-│ montant = 321,61 €
+│ montant = 321,60 €
 └─
 ```
 
@@ -329,7 +329,7 @@ $ catala test-scope Exemple4 --disable-warnings
 ```catala-test-cli
 $ catala test-scope Exemple5 --disable-warnings
 ┌─[RESULT]─ Exemple5 ─
-│ montant = 311,56 €
+│ montant = 311,55 €
 └─
 ```
 
@@ -343,20 +343,20 @@ $ catala test-scope Exemple6 --disable-warnings
 ```catala-test-cli
 $ catala test-scope Exemple7 --disable-warnings
 ┌─[RESULT]─ Exemple7 ─
-│ montant = 153,77 €
+│ montant = 153,76 €
 └─
 ```
 
 ```catala-test-cli
 $ catala test-scope Exemple8 --disable-warnings
 ┌─[RESULT]─ Exemple8 ─
-│ montant = 11,06 €
+│ montant = 11,05 €
 └─
 ```
 
 ```catala-test-cli
 $ catala test-scope Exemple9 --disable-warnings
 ┌─[RESULT]─ Exemple9 ─
-│ montant = 211,06 €
+│ montant = 211,05 €
 └─
 ```

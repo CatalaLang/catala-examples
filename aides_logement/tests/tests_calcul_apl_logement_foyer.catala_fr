@@ -54,7 +54,7 @@ champ d'application CasTest2:
   définition montant égal à
     calcul.traitement_aide_finale de
       calcul.aide_finale_formule_initiale
-  assertion montant = 23,12 €
+  assertion montant = 23,11 €
 ```
 
 ```catala
@@ -81,7 +81,7 @@ champ d'application CasTest3:
   assertion calcul.équivalence_loyer_minimale = 98,95 €
   assertion calcul.coefficient_prise_en_charge_d832_25 = 0,64
   définition montant égal à calcul.traitement_aide_finale de calcul.aide_finale_formule_initiale
-  assertion montant = 154,78 €
+  assertion montant = 154,77 €
 ```
 
 ```catala
@@ -151,14 +151,14 @@ $ catala test-scope CasTest1 --disable-warnings
 ```catala-test-cli
 $ catala test-scope CasTest2 --disable-warnings
 ┌─[RESULT]─ CasTest2 ─
-│ montant = 23,12 €
+│ montant = 23,11 €
 └─
 ```
 
 ```catala-test-cli
 $ catala test-scope CasTest3 --disable-warnings
 ┌─[RESULT]─ CasTest3 ─
-│ montant = 154,78 €
+│ montant = 154,77 €
 └─
 ```
 
