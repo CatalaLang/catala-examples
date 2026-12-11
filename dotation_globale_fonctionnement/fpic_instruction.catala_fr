@@ -1,0 +1,87 @@
+# Prologue
+
+> Usage de Logarithme
+
+```catala-metadata
+déclaration champ d'application PotentielFinancierAgrégéParHabitant:
+  entrée population_L2334_2 contenu entier
+  entrée potentiel_financier_agrégé_L2334_4 contenu argent
+  interne coefficient_logarithmique_R2336_1 contenu décimal
+  résultat potentiel_financier_agrégé_par_habitant_L2336_2_III contenu argent
+```
+
+# DGCL/2026D/511 - Note d’information relative a la répartition du fonds national de péréquation des ressources intercommunales et communales (FPIC) pour l’exercice 2026, a destination de la métropole et des départements d’outre-mer, à l'exception de Mayotte
+
+## ANNEXE 2 - Calcul du potentiel fiscal agrégé (PFA) et du potentiel financier agrégé (PFIA)
+
+### 3 - PFIA par habitant d’un ensemble intercommunal et d’une commune isolée
+
+#### 3.1 - Calcul du potentiel financier agrégé par habitant
+
+En application des III et IV de I’article L.2336-2 du CGCT, pour le calcul du
+potentiel financier agrégé par habitant, la population est pondérée par un coefficient
+logarithmique variant de 1 a 2 en fonction de la population DGF de l'ensemble
+intercommunal ou de la commune isolée.
+
+Ce coefficient « a » est établi tel que:
+* Si la population est inférieure ou égale a 7 500: a = 1
+
+```catala
+champ d'application PotentielFinancierAgrégéParHabitant:
+  définition coefficient_logarithmique_R2336_1
+  sous condition population_L2334_2 <= 7500
+  conséquence égal à
+    1,0
+```
+
+* Si la population est comprise entre 7 500 et 500 000:
+  a = 1 + (0,54827305 * log (pop/7500))
+
+```catala
+champ d'application PotentielFinancierAgrégéParHabitant:
+  définition coefficient_logarithmique_R2336_1
+  sous condition population_L2334_2 > 7500 et population_L2334_2 <= 500000
+  conséquence égal à
+    # Cette formule est bien continue avec les valeurs avant 7500 habitants et
+    # après 500000 habitants. Cependant, le calcul n'est précis qu'avec 8 chiffres
+    # significatifs. C'est donc la précision requise pour notre fonction qui approxime
+    # le logarithme.
+    1,0
+    + 0,54827305
+      * (
+        Logarithme.base_10_précision_cent_millionième de
+          ((décimal de population_L2334_2) / 7500,0)
+      )
+```
+
+* Si la population est supérieure a 500 000: a = 2
+
+```catala
+champ d'application PotentielFinancierAgrégéParHabitant:
+  définition coefficient_logarithmique_R2336_1
+  sous condition population_L2334_2 > 500000
+  conséquence égal à
+    2,0
+```
+
+Ainsi, la population DGF pondérée, est égale, pour chaque ensemble intercommunal
+et chaque commune isolée a:
+
+Population DGF pondérée = a x Population DGF
+
+In fine, le potentiel financier agrégé par habitant s’obtient en divisant le
+potentiel financier par la population DGF pondérée, tel que:
+
+PFIA/hab = PFIA / Population DGF pondérée
+
+```catala
+champ d'application PotentielFinancierAgrégéParHabitant:
+  définition potentiel_financier_agrégé_par_habitant_L2336_2_III égal à
+    potentiel_financier_agrégé_L2334_4
+    / (décimal de population_L2334_2 * coefficient_logarithmique_R2336_1)
+```
+
+#### 3.2 - Fiche de calcul du PFIA par habitant d’un ensemble intercommunal et d’une commune isolée
+
+Potentiel financier agrégé par habitant =
+Potentiel financier agrégé (ac) / (Coefficient logarithmique x Population DGF)
