@@ -280,7 +280,7 @@ champ d'application PotentielFinancierAgrégéParHabitant:
     1,0
     + 0,54827305
       * (
-        Logarithme.base_10_précision_centaine_de_millionième de
+        Logarithme.base_10_précision_cent_millionième de
           ((décimal de population_L2334_2) / 7500,0)
       )
 ```

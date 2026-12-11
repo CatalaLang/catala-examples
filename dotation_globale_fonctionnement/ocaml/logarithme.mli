@@ -12,4 +12,4 @@ open Catala_runtime
 val loc : code_location array
 
 (** Toplevel definition base_10_précision_centaine_de_millionième *)
-val base_10_precision_centaine_de_millionieme : decimal -> decimal
+val base_10_precision_cent_millionieme : decimal -> decimal
