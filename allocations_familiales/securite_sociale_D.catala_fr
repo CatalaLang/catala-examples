@@ -432,3 +432,18 @@ champ d'application AllocationsFamiliales:
   conséquence égal à
     bmaf.montant * 5,67%
 ```
+
+```catala
+# Avec un seul enfant à charge, cet enfant est forcément le plus âgé, que
+# l'article L. 521-3 exclut de la majoration. Le présent article prévoit
+# pourtant une majoration pour cet enfant unique, à partir de onze ans : elle
+# lui est donc ouverte.
+champ d'application AllocationsFamiliales:
+  exception
+  règle droit_ouvert_majoration de enfant
+  sous condition
+    prestations_familiales.régime_outre_mer_l751_1
+    et (nombre de enfants_à_charge_droit_ouvert_prestation_familiale = 1)
+    et (enfant.date_de_naissance + 11 an <= date_courante)
+  conséquence rempli
+```
