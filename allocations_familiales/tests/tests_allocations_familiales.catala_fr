@@ -97,7 +97,9 @@ champ d'application Test3:
   définition f.i_date_courante égal à |2020-05-01|
   définition f.i_résidence égal à Guyane
   règle f.i_personne_charge_effective_permanente_est_parent rempli
-  assertion f.i_montant_versé = 24,37 €
+  # Enfant unique de 13 ans : 5,88 % de la BMAF (24,37 €) plus la majoration
+  # de 3,69 % prévue par D. 755-5 à partir de onze ans (15,29 €).
+  assertion f.i_montant_versé = 39,66 €
 
 #[test]
 déclaration champ d'application Test4:
