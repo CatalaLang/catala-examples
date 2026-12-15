@@ -503,3 +503,49 @@ $ catala test-scope Test13 --disable-warnings
 │ Computation successful!
 └─
 ```
+
+## Le plus âgé est cherché parmi les enfants à charge (L. 521-3)
+
+```catala
+# L'aîné a 20 ans : il ne reçoit plus que l'allocation forfaitaire et n'est
+# plus à charge. Le plus âgé des enfants à charge est celui de 16 ans, qui
+# n'ouvre donc pas droit à la majoration pour âge (deux enfants à charge
+# seulement).
+#[test]
+déclaration champ d'application TestPlusÂgéParmiEnfantsÀCharge:
+  f champ d'application AF.InterfaceAllocationsFamiliales
+
+champ d'application TestPlusÂgéParmiEnfantsÀCharge:
+  définition f.i_enfants égal à
+    [
+      AF.EnfantEntrée {
+        -- d_identifiant: 0
+        -- d_date_de_naissance: |2001-05-08|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+      AF.EnfantEntrée {
+        -- d_identifiant: 1
+        -- d_date_de_naissance: |2004-08-27|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+      AF.EnfantEntrée {
+        -- d_identifiant: 2
+        -- d_date_de_naissance: |2021-05-19|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+    ]
+  définition f.i_ressources_ménage égal à 3 000 €
+  définition f.i_date_courante égal à |2021-06-01|
+  définition f.i_résidence égal à Métropole
+  règle f.i_personne_charge_effective_permanente_est_parent rempli
+  assertion f.i_montant_versé = 216,67€
+```

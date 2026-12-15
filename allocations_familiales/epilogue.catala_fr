@@ -30,7 +30,10 @@ champ d'application AllocationsFamiliales:
 
   règle droit_ouvert_complément rempli
 
-  définition enfant_le_plus_âgé.enfants égal à enfants_à_charge
+  # L. 521-3 : le plus âgé s'entend parmi les enfants à charge qui ouvrent
+  # droit aux prestations familiales, comme pour la majoration elle-même.
+  définition enfant_le_plus_âgé.enfants égal à
+    enfants_à_charge_droit_ouvert_prestation_familiale
   définition est_enfant_le_plus_âgé de enfant égal à
     enfant_le_plus_âgé.le_plus_âgé = enfant
 
