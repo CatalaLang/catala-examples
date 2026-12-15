@@ -77,3 +77,16 @@ like
 ```
 Hello, world!
 ```
+
+## Note about adding AI-generated code to this repository
+
+This repository contains Catala examples which are supposed to be "gold"
+training data for models, hand-crafted by human programmers and lawyers
+according to the methodology of
+https://book.catala-lang.org/en/3-5-lawyers-agile.html.
+
+We know that current LLMs are very good at producing Catala code that passes
+tests on a large number of laws. I'm glad you used Catala for your use case! But
+in the repos managed by @CatalaLang, our focus is to make sure that there is
+real human lawyer/domain expert involvement in checking the correctness of the
+code, since it's our source of truth to the data that we collect here.
