@@ -1,0 +1,5 @@
+(library
+ (public_name catala-examples.logarithme)
+ (name logarithme)
+ (modules logarithme)
+ (libraries catala.runtime_ocaml))

@@ -1,0 +1,16 @@
+> Usage de Fpic_loi
+
+```catala
+#[test]
+déclaration champ d'application Test1:
+  résultat calcul contenu Fpic_loi.PotentielFinancierAgrégéParHabitant
+
+champ d'application Test1:
+  définition calcul égal à
+    résultat de Fpic_loi.PotentielFinancierAgrégéParHabitant avec {
+      -- population_L2334_2: 56351
+      -- potentiel_financier_agrégé_L2334_4: 2 699 121 €
+    }
+
+  assertion calcul.potentiel_financier_agrégé_par_habitant_L2336_2_III = 32,36 €
+```
