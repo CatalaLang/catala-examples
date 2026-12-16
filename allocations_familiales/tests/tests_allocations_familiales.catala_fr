@@ -501,3 +501,143 @@ $ catala test-scope Test13 --disable-warnings
 │ Computation successful!
 └─
 ```
+
+## Allocation forfaitaire versée pendant un an à partir de 20 ans (L. 521-1)
+
+```catala
+déclaration champ d'application DonnéesForfait:
+  résultat cadet1 contenu AF.EnfantEntrée
+  résultat cadet2 contenu AF.EnfantEntrée
+
+champ d'application DonnéesForfait:
+  définition cadet1 égal à
+    AF.EnfantEntrée {
+      -- d_identifiant: 1
+      -- d_date_de_naissance: |2010-03-15|
+      -- d_rémuneration_mensuelle: 0€
+      -- d_prise_en_charge: EffectiveEtPermanente
+      -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+      -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+    }
+  définition cadet2 égal à
+    AF.EnfantEntrée {
+      -- d_identifiant: 2
+      -- d_date_de_naissance: |2015-03-15|
+      -- d_rémuneration_mensuelle: 0€
+      -- d_prise_en_charge: EffectiveEtPermanente
+      -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+      -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+    }
+
+# L'aîné a 19 ans : il ouvre encore droit à la base et à la majoration pour
+# âge, pas encore à l'allocation forfaitaire.
+#[test]
+déclaration champ d'application TestForfaitAvantVingtAns:
+  f champ d'application AF.InterfaceAllocationsFamiliales
+  données champ d'application DonnéesForfait
+
+champ d'application TestForfaitAvantVingtAns:
+  définition f.i_enfants égal à
+    [
+      AF.EnfantEntrée {
+        -- d_identifiant: 0
+        -- d_date_de_naissance: |2002-01-15|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+      données.cadet1;
+      données.cadet2;
+    ]
+  définition f.i_ressources_ménage égal à 30 000 €
+  définition f.i_date_courante égal à |2021-06-01|
+  définition f.i_résidence égal à Métropole
+  règle f.i_personne_charge_effective_permanente_est_parent rempli
+  assertion f.i_montant_versé = 369,18€
+
+# L'aîné a 20 ans : allocation forfaitaire en plus de la base pour deux
+# enfants.
+#[test]
+déclaration champ d'application TestForfaitVingtAns:
+  f champ d'application AF.InterfaceAllocationsFamiliales
+  données champ d'application DonnéesForfait
+
+champ d'application TestForfaitVingtAns:
+  définition f.i_enfants égal à
+    [
+      AF.EnfantEntrée {
+        -- d_identifiant: 0
+        -- d_date_de_naissance: |2001-05-15|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+      données.cadet1;
+      données.cadet2;
+    ]
+  définition f.i_ressources_ménage égal à 30 000 €
+  définition f.i_date_courante égal à |2021-06-01|
+  définition f.i_résidence égal à Métropole
+  règle f.i_personne_charge_effective_permanente_est_parent rempli
+  assertion f.i_montant_versé = 216,67€
+
+# L'aîné a 21 ans : l'année d'allocation forfaitaire est terminée.
+#[test]
+déclaration champ d'application TestForfaitAprèsUnAn:
+  f champ d'application AF.InterfaceAllocationsFamiliales
+  données champ d'application DonnéesForfait
+
+champ d'application TestForfaitAprèsUnAn:
+  définition f.i_enfants égal à
+    [
+      AF.EnfantEntrée {
+        -- d_identifiant: 0
+        -- d_date_de_naissance: |2000-05-15|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+      données.cadet1;
+      données.cadet2;
+    ]
+  définition f.i_ressources_ménage égal à 30 000 €
+  définition f.i_date_courante égal à |2021-06-01|
+  définition f.i_résidence égal à Métropole
+  règle f.i_personne_charge_effective_permanente_est_parent rempli
+  assertion f.i_montant_versé = 132,74€
+```
+
+L'année de versement se compte en anniversaires et non en jours : quand elle
+contient un 29 février, elle dure 366 jours. Ici l'aîné, né le 1er mars 1999,
+a encore 20 ans le 29 février 2020 alors que 365 jours ont passé depuis ses
+20 ans : l'allocation forfaitaire reste due.
+
+```catala
+#[test]
+déclaration champ d'application TestForfaitAnnéeBissextile:
+  f champ d'application AF.InterfaceAllocationsFamiliales
+  données champ d'application DonnéesForfait
+
+champ d'application TestForfaitAnnéeBissextile:
+  définition f.i_enfants égal à
+    [
+      AF.EnfantEntrée {
+        -- d_identifiant: 0
+        -- d_date_de_naissance: |1999-03-01|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+      données.cadet1;
+      données.cadet2;
+    ]
+  définition f.i_ressources_ménage égal à 30 000 €
+  définition f.i_date_courante égal à |2020-02-29|
+  définition f.i_résidence égal à Métropole
+  règle f.i_personne_charge_effective_permanente_est_parent rempli
+  assertion f.i_montant_versé = 215,81€
+```

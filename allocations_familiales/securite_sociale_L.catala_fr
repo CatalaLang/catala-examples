@@ -142,13 +142,19 @@ champ d'application AllocationsFamiliales:
     # nombre_enfants_alinéa_2_l521_3 sera défini dans l'article R521-3
     (nombre de enfants_à_charge >= nombre_enfants_alinéa_2_l521_1)
     et
-      # Puisqu'un enfant ne garde un âge donné que pour une période d'un an,
-      # cette condition assure que l'allocation ne peut être distribuée que pour
-      # un an.
+      # L'allocation est versée pendant un an à compter du jour où l'enfant
+      # atteint l'âge limite : ni avant cet âge, ni plus d'un an après.
     (
-      (enfant.date_de_naissance + prestations_familiales.âge_l512_3_2)
-      - date_courante
-      < 365 jour
+      Date.est_assez_âgé_arrondi_inférieur de
+        enfant.date_de_naissance,
+        prestations_familiales.âge_l512_3_2,
+        date_courante
+    )
+    et (
+      Date.est_assez_jeune_arrondi_inférieur de
+        enfant.date_de_naissance,
+        (prestations_familiales.âge_l512_3_2 + 1 an),
+        date_courante
     )
     et (enfant.a_déjà_ouvert_droit_aux_allocations_familiales)
     et (prestations_familiales.conditions_hors_âge de enfant)
