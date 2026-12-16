@@ -145,13 +145,16 @@ champ d'application AllocationsFamiliales:
       # L'allocation est versée pendant un an à compter du jour où l'enfant
       # atteint l'âge limite : ni avant cet âge, ni plus d'un an après.
     (
-      enfant.date_de_naissance + prestations_familiales.âge_l512_3_2
-      <= date_courante
+      Date.est_assez_âgé_arrondi_inférieur de
+        enfant.date_de_naissance,
+        prestations_familiales.âge_l512_3_2,
+        date_courante
     )
     et (
-      date_courante
-      - (enfant.date_de_naissance + prestations_familiales.âge_l512_3_2)
-      < 365 jour
+      Date.est_assez_jeune_arrondi_inférieur de
+        enfant.date_de_naissance,
+        (prestations_familiales.âge_l512_3_2 + 1 an),
+        date_courante
     )
     et (enfant.a_déjà_ouvert_droit_aux_allocations_familiales)
     et (prestations_familiales.conditions_hors_âge de enfant)

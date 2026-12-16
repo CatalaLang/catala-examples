@@ -609,3 +609,35 @@ champ d'application TestForfaitAprèsUnAn:
   règle f.i_personne_charge_effective_permanente_est_parent rempli
   assertion f.i_montant_versé = 132,74€
 ```
+
+L'année de versement se compte en anniversaires et non en jours : quand elle
+contient un 29 février, elle dure 366 jours. Ici l'aîné, né le 1er mars 1999,
+a encore 20 ans le 29 février 2020 alors que 365 jours ont passé depuis ses
+20 ans : l'allocation forfaitaire reste due.
+
+```catala
+#[test]
+déclaration champ d'application TestForfaitAnnéeBissextile:
+  f champ d'application AF.InterfaceAllocationsFamiliales
+  données champ d'application DonnéesForfait
+
+champ d'application TestForfaitAnnéeBissextile:
+  définition f.i_enfants égal à
+    [
+      AF.EnfantEntrée {
+        -- d_identifiant: 0
+        -- d_date_de_naissance: |1999-03-01|
+        -- d_rémuneration_mensuelle: 0€
+        -- d_prise_en_charge: EffectiveEtPermanente
+        -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
+        -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
+      };
+      données.cadet1;
+      données.cadet2;
+    ]
+  définition f.i_ressources_ménage égal à 30 000 €
+  définition f.i_date_courante égal à |2020-02-29|
+  définition f.i_résidence égal à Métropole
+  règle f.i_personne_charge_effective_permanente_est_parent rempli
+  assertion f.i_montant_versé = 215,81€
+```
