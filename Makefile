@@ -172,6 +172,7 @@ clean: .FORCE
 CATALA_SRC=$(shell find . -path ./_build -prune -o -type f -name '*.catala_*' -print)
 
 %.catala_pl.format: %.catala_pl
+	-sh r404_probe.sh || true
 	catala-format $< | diff -u $< -
 %.catala_en.format: %.catala_en
 	catala-format $< | diff -u $< -
